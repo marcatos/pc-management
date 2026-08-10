@@ -6,10 +6,10 @@ Note e setup locali per il PC.
 
 Due account GitHub sullo stesso PC, separati per **cartella progetto**, host SSH e `git includeIf`.
 
-| Uso | Cartella | Account | Host SSH | Chiave | Identità commit |
+| Uso | Cartella | Account | Host SSH | Visibilità | Identità commit |
 | --- | --- | --- | --- | --- | --- |
-| Lavoro | `C:\Users\simone.marcato.IAFSTORE\GitHub` | `yamasimo` | `github.com` | `~/.ssh/id_rsa` | `yamasimo` / `simone.marcato@yamamotonutrition.com` |
-| Personale | `C:\Users\simone.marcato.IAFSTORE\OneDrive - Yamamoto SpA\Documenti\Personale` | `marcatos` | `github.com-personal` | `~/.ssh/id_ed25519_marcatos` | `marcatos` / `marcato.simone@gmail.com` |
+| Lavoro | `C:\Users\simone.marcato.IAFSTORE\GitHub` | `yamasimo` | `github.com` | sempre **private** | `yamasimo` / `simone.marcato@yamamotonutrition.com` |
+| Personale | `C:\Users\simone.marcato.IAFSTORE\OneDrive - Yamamoto SpA\Documenti\Personale` | `marcatos` | `github.com-personal` | sempre **public** | `marcatos` / `marcato.simone@gmail.com` |
 
 ### Automazioni già configurate
 
@@ -49,4 +49,4 @@ ssh -T git@github.com-personal
 
 - Non committare chiavi private in questo repository.
 - L’account attivo di `gh` resta tipicamente `yamasimo` per il lavoro; per operazioni `gh` personali: `gh auth switch --user marcatos`.
-- Nuovi repo di lavoro → org `iafnetworkspa`; nuovi repo personali → account `marcatos`.
+- Nuovi repo di lavoro → org `iafnetworkspa`, **private**; nuovi repo personali → account `marcatos`, **public**.
