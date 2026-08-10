@@ -4,33 +4,36 @@ Note e setup locali per il PC.
 
 ## Dual GitHub SSH (`yamasimo` + `marcatos`)
 
-Due account GitHub sullo stesso PC, separati via host alias SSH.
+Due account GitHub sullo stesso PC, separati per **cartella progetto**, host SSH e `git includeIf`.
 
-| Uso | Account | Host SSH | Chiave | Identità commit |
-| --- | --- | --- | --- | --- |
-| Lavoro | `yamasimo` | `github.com` | `~/.ssh/id_rsa` | globale: `yamasimo` / `simone.marcato@yamamotonutrition.com` |
-| Personale | `marcatos` | `github.com-personal` | `~/.ssh/id_ed25519_marcatos` | locale al repo: `marcatos` / `marcato.simone@gmail.com` |
+| Uso | Cartella | Account | Host SSH | Chiave | Identità commit |
+| --- | --- | --- | --- | --- | --- |
+| Lavoro | `C:\Users\simone.marcato.IAFSTORE\GitHub` | `yamasimo` | `github.com` | `~/.ssh/id_rsa` | `yamasimo` / `simone.marcato@yamamotonutrition.com` |
+| Personale | `C:\Users\simone.marcato.IAFSTORE\OneDrive - Yamamoto SpA\Documenti\Personale` | `marcatos` | `github.com-personal` | `~/.ssh/id_ed25519_marcatos` | `marcatos` / `marcato.simone@gmail.com` |
+
+### Automazioni già configurate
+
+- SSH: `~/.ssh/config` con host `github.com` e `github.com-personal`
+- Git identity: `~/.gitconfig` → `includeIf` su `~/.gitconfig-work` / `~/.gitconfig-personal`
+- Cursor rule globale: `~/.cursor/rules/dual-github-by-folder.mdc` (`alwaysApply: true`)
+
+Nei repo personali, HTTPS/`git@github.com:` vengono riscritti a `git@github.com-personal:` via `~/.gitconfig-personal`.
 
 ### Clone (personale)
 
 ```bash
 git clone git@github.com-personal:marcatos/<repo>.git
-cd <repo>
-git config user.name "marcatos"
-git config user.email "marcato.simone@gmail.com"
 ```
 
 ### Remote esistente (personale)
 
 ```bash
 git remote set-url origin git@github.com-personal:marcatos/<repo>.git
-git config user.name "marcatos"
-git config user.email "marcato.simone@gmail.com"
 ```
 
 ### Clone / remote (lavoro)
 
-Invariato: usa `git@github.com:...` (account `yamasimo`).
+Usa `git@github.com:...` (account `yamasimo`), sotto la cartella `GitHub`.
 
 ### Verifica autenticazione
 
@@ -45,5 +48,5 @@ ssh -T git@github.com-personal
 ### Note
 
 - Non committare chiavi private in questo repository.
-- L’account attivo di `gh` resta tipicamente `yamasimo` per il lavoro.
-- I remote HTTPS verso `github.com` restano riscritti sul host di lavoro (`git@github.com:`).
+- L’account attivo di `gh` resta tipicamente `yamasimo` per il lavoro; per operazioni `gh` personali: `gh auth switch --user marcatos`.
+- Nuovi repo di lavoro → org `iafnetworkspa`; nuovi repo personali → account `marcatos`.
