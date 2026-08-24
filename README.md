@@ -63,3 +63,18 @@ Il 24/08/2026 sono stati disinstallati residui della postazione di casa (nessuna
 - Logi Plugin Service
 
 Sul PC restano due ricevitori 2.4 GHz attivi insieme (Logitech M170 + kit **LIDL Deskset**) e il touchpad. Due dongle vicini possono far saltare lo scroll: se ricapita, staccare il dongle LIDL quando si usa solo l’M170.
+
+## Reattività (24/08/2026)
+
+Dell Latitude 5550, 16 GB RAM. Il collo di bottiglia è la **RAM** (spesso <1 GB libera con Cursor, ChatGPT, Chrome e Termius aperti), non il disco (C: ~136 GB liberi).
+
+Applicato:
+
+- Trasparenza e animazioni finestre disattivate
+- Xbox Game Bar / Game DVR disattivati (possono aggiungere lag all’input)
+- Sospensione selettiva USB disattivata (CA e batteria)
+- Avvio rapido disattivato (`HiberbootEnabled=0`)
+- MuseAuthService e MapsBroker impostati su Manuale
+- Residuo registro “Logitech Download Assistant” rimosso
+
+Non toccato (lavoro o uso voluto): OneDrive, Malwarebytes, Teams, AnyDesk, ClickUp, WinXCorners. BlueStacks e ClickUp sono già disabilitati all’avvio. I widget sulla taskbar sono bloccati da policy aziendali.
