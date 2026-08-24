@@ -50,3 +50,16 @@ ssh -T git@github.com-personal
 - Non committare chiavi private in questo repository.
 - L’account attivo di `gh` resta tipicamente `yamasimo` per il lavoro; per operazioni `gh` personali: `gh auth switch --user marcatos`.
 - Nuovi repo di lavoro → org `iafnetworkspa`, **private**; nuovi repo personali → account `marcatos`, **public**.
+
+## Periferiche
+
+Mouse in uso: **Logitech M170** (HID standard). Non serve software Logitech.
+
+Il 24/08/2026 sono stati disinstallati residui della postazione di casa (nessuna webcam Logitech su questo PC):
+
+- Logi Options+
+- Logitech G HUB
+- Logitech Capture
+- Logi Plugin Service
+
+Sul PC restano due ricevitori 2.4 GHz attivi insieme (Logitech M170 + kit **LIDL Deskset**) e il touchpad. Due dongle vicini possono far saltare lo scroll: se ricapita, staccare il dongle LIDL quando si usa solo l’M170.
